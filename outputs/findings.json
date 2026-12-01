@@ -1,0 +1,439 @@
+{
+  "raw_rows": 2020000,
+  "duplicate_rows": 20000,
+  "missing": {
+    "payment_method": 10047,
+    "city": 20105,
+    "delivery_days": 92996,
+    "customer_rating": 325319
+  },
+  "amount_mismatch_rows": 0,
+  "clean_rows": 2000000,
+  "kpi": {
+    "orders": 2000000,
+    "customers": 383756,
+    "gross_order_value_cr": 1277.2,
+    "realised_revenue_cr": 1061.4,
+    "avg_order_value": 6386.0,
+    "cancel_rate_pct": 4.6,
+    "return_rate_pct": 7.04,
+    "revenue_lost_cancel_cr": 82.0,
+    "revenue_lost_return_cr": 100.9,
+    "revenue_leakage_pct": 14.33,
+    "avg_rating": 4.08,
+    "avg_delivery_days": 3.74
+  },
+  "yearly_revenue_cr": {
+    "2023": 301.1,
+    "2024": 353.7,
+    "2025": 406.7
+  },
+  "yoy_growth_pct": {
+    "2024": 17.5,
+    "2025": 15.0
+  },
+  "peak_month": 11,
+  "festive_share_pct": 23.1,
+  "festive_vs_avg_month_pct": 38.3,
+  "category": [
+    {
+      "product_category": "Electronics",
+      "revenue": 7007196680.01,
+      "orders": 320055,
+      "aov": 26737.25,
+      "cancel": 5.75,
+      "ret": 8.19,
+      "rating": 4.07,
+      "share_pct": 66.02
+    },
+    {
+      "product_category": "Home & Kitchen",
+      "revenue": 1171352811.02,
+      "orders": 280044,
+      "aov": 4736.36,
+      "cancel": 4.42,
+      "ret": 4.14,
+      "rating": 4.11,
+      "share_pct": 11.04
+    },
+    {
+      "product_category": "Fashion",
+      "revenue": 1042277855.48,
+      "orders": 440753,
+      "aov": 2988.89,
+      "cancel": 4.38,
+      "ret": 14.19,
+      "rating": 4.03,
+      "share_pct": 9.82
+    },
+    {
+      "product_category": "Sports",
+      "revenue": 639351523.96,
+      "orders": 180122,
+      "aov": 4008.93,
+      "cancel": 4.43,
+      "ret": 4.18,
+      "rating": 4.1,
+      "share_pct": 6.02
+    },
+    {
+      "product_category": "Beauty",
+      "revenue": 263316566.43,
+      "orders": 199304,
+      "aov": 1489.49,
+      "cancel": 4.37,
+      "ret": 4.28,
+      "rating": 4.1,
+      "share_pct": 2.48
+    },
+    {
+      "product_category": "Toys",
+      "revenue": 237742378.46,
+      "orders": 159800,
+      "aov": 1673.58,
+      "cancel": 4.36,
+      "ret": 4.26,
+      "rating": 4.1,
+      "share_pct": 2.24
+    },
+    {
+      "product_category": "Grocery",
+      "revenue": 166406927.26,
+      "orders": 280254,
+      "aov": 668.4,
+      "cancel": 4.34,
+      "ret": 4.15,
+      "rating": 4.1,
+      "share_pct": 1.57
+    },
+    {
+      "product_category": "Books",
+      "revenue": 86280358.24,
+      "orders": 139668,
+      "aov": 697.63,
+      "cancel": 4.41,
+      "ret": 4.21,
+      "rating": 4.1,
+      "share_pct": 0.81
+    }
+  ],
+  "city": [
+    {
+      "city": "Mumbai",
+      "revenue": 1565808468.14,
+      "orders": 296895,
+      "delivery_days": 3.03,
+      "rating": 4.29,
+      "share_pct": 14.75
+    },
+    {
+      "city": "Bengaluru",
+      "revenue": 1470442584.23,
+      "orders": 279493,
+      "delivery_days": 3.03,
+      "rating": 4.29,
+      "share_pct": 13.85
+    },
+    {
+      "city": "Delhi",
+      "revenue": 1469651171.02,
+      "orders": 276469,
+      "delivery_days": 3.04,
+      "rating": 4.29,
+      "share_pct": 13.85
+    },
+    {
+      "city": "Chennai",
+      "revenue": 1149121057.9,
+      "orders": 217184,
+      "delivery_days": 3.03,
+      "rating": 4.3,
+      "share_pct": 10.83
+    },
+    {
+      "city": "Hyderabad",
+      "revenue": 1090417804.25,
+      "orders": 202424,
+      "delivery_days": 3.03,
+      "rating": 4.29,
+      "share_pct": 10.27
+    },
+    {
+      "city": "Pune",
+      "revenue": 845267660.59,
+      "orders": 159645,
+      "delivery_days": 5.0,
+      "rating": 3.71,
+      "share_pct": 7.96
+    },
+    {
+      "city": "Kolkata",
+      "revenue": 732195071.38,
+      "orders": 136573,
+      "delivery_days": 5.0,
+      "rating": 3.71,
+      "share_pct": 6.9
+    },
+    {
+      "city": "Ahmedabad",
+      "revenue": 525251742.73,
+      "orders": 98075,
+      "delivery_days": 5.0,
+      "rating": 3.71,
+      "share_pct": 4.95
+    },
+    {
+      "city": "Coimbatore",
+      "revenue": 517411095.98,
+      "orders": 97166,
+      "delivery_days": 5.0,
+      "rating": 3.7,
+      "share_pct": 4.87
+    },
+    {
+      "city": "Jaipur",
+      "revenue": 420218030.35,
+      "orders": 79211,
+      "delivery_days": 4.99,
+      "rating": 3.7,
+      "share_pct": 3.96
+    },
+    {
+      "city": "Lucknow",
+      "revenue": 415656072.54,
+      "orders": 79086,
+      "delivery_days": 5.0,
+      "rating": 3.71,
+      "share_pct": 3.92
+    },
+    {
+      "city": "Kochi",
+      "revenue": 307594701.08,
+      "orders": 57882,
+      "delivery_days": 4.99,
+      "rating": 3.71,
+      "share_pct": 2.9
+    },
+    {
+      "city": "Unknown",
+      "revenue": 104889640.67,
+      "orders": 19897,
+      "delivery_days": 3.74,
+      "rating": 4.08,
+      "share_pct": 0.99
+    }
+  ],
+  "payment": [
+    {
+      "payment_method": "Cash on Delivery",
+      "orders": 338514,
+      "cancel": 10.4,
+      "ret": 7.03,
+      "order_share_pct": 16.93
+    },
+    {
+      "payment_method": "Credit Card",
+      "orders": 398108,
+      "cancel": 3.38,
+      "ret": 7.08,
+      "order_share_pct": 19.91
+    },
+    {
+      "payment_method": "Debit Card",
+      "orders": 278299,
+      "cancel": 3.38,
+      "ret": 6.96,
+      "order_share_pct": 13.91
+    },
+    {
+      "payment_method": "Net Banking",
+      "orders": 119234,
+      "cancel": 3.56,
+      "ret": 7.02,
+      "order_share_pct": 5.96
+    },
+    {
+      "payment_method": "UPI",
+      "orders": 756304,
+      "cancel": 3.43,
+      "ret": 7.06,
+      "order_share_pct": 37.82
+    },
+    {
+      "payment_method": "Unknown",
+      "orders": 9938,
+      "cancel": 4.57,
+      "ret": 6.76,
+      "order_share_pct": 0.5
+    },
+    {
+      "payment_method": "Wallet",
+      "orders": 99603,
+      "cancel": 3.42,
+      "ret": 6.95,
+      "order_share_pct": 4.98
+    }
+  ],
+  "peak_hours": [
+    20,
+    19,
+    21
+  ],
+  "weekend_order_lift_pct": 18.0,
+  "discount": [
+    {
+      "discount_pct": 0,
+      "orders": 699274,
+      "avg_qty": 1.67,
+      "aov": 6817.08,
+      "fail": 11.32
+    },
+    {
+      "discount_pct": 5,
+      "orders": 299970,
+      "avg_qty": 1.67,
+      "aov": 6448.81,
+      "fail": 11.15
+    },
+    {
+      "discount_pct": 10,
+      "orders": 399993,
+      "avg_qty": 1.67,
+      "aov": 6138.48,
+      "fail": 11.28
+    },
+    {
+      "discount_pct": 15,
+      "orders": 239713,
+      "avg_qty": 1.87,
+      "aov": 6418.68,
+      "fail": 11.25
+    },
+    {
+      "discount_pct": 20,
+      "orders": 200400,
+      "avg_qty": 1.87,
+      "aov": 6067.55,
+      "fail": 13.38
+    },
+    {
+      "discount_pct": 30,
+      "orders": 160650,
+      "avg_qty": 1.87,
+      "aov": 5358.93,
+      "fail": 13.24
+    }
+  ],
+  "rating_by_delivery_days": {
+    "1.0": 4.76,
+    "2.0": 4.58,
+    "3.0": 4.34,
+    "4.0": 4.05,
+    "5.0": 3.73,
+    "6.0": 3.39,
+    "7.0": 3.04,
+    "8.0": 2.69,
+    "9.0": 2.37,
+    "10.0": 2.06
+  },
+  "rating_corr_delivery": -0.524,
+  "rfm_customers": 375658,
+  "silhouette": {
+    "2": 0.352,
+    "3": 0.288,
+    "4": 0.302,
+    "5": 0.275,
+    "6": 0.277,
+    "7": 0.26,
+    "8": 0.262
+  },
+  "segments": [
+    {
+      "segment": "Champions",
+      "customers": 61523,
+      "recency_days": 54.39,
+      "orders_per_customer": 12.52,
+      "avg_spend": 89369.84,
+      "revenue": 5498300758.83,
+      "customer_share_pct": 16.38,
+      "revenue_share_pct": 51.8
+    },
+    {
+      "segment": "Slipping Regulars",
+      "customers": 129787,
+      "recency_days": 304.15,
+      "orders_per_customer": 3.69,
+      "avg_spend": 28584.19,
+      "revenue": 3709856801.12,
+      "customer_share_pct": 34.55,
+      "revenue_share_pct": 34.95
+    },
+    {
+      "segment": "Recent Buyers",
+      "customers": 84163,
+      "recency_days": 45.49,
+      "orders_per_customer": 3.6,
+      "avg_spend": 13714.53,
+      "revenue": 1154256229.21,
+      "customer_share_pct": 22.4,
+      "revenue_share_pct": 10.87
+    },
+    {
+      "segment": "Lapsed Low-Value",
+      "customers": 100185,
+      "recency_days": 456.32,
+      "orders_per_customer": 1.62,
+      "avg_spend": 2510.47,
+      "revenue": 251511311.7,
+      "customer_share_pct": 26.67,
+      "revenue_share_pct": 2.37
+    }
+  ],
+  "top20pct_customers_revenue_share": 69.7,
+  "forecast_mape_pct": 3.2,
+  "forecast_next3_cr": {
+    "2026-01": 36.9,
+    "2026-02": 32.6,
+    "2026-03": 34.8
+  },
+  "model_split": {
+    "train_rows": 1530220,
+    "test_rows": 416753,
+    "base_failure_rate_pct": 11.94
+  },
+  "model": {
+    "logreg_auc": 0.63,
+    "gb_auc": 0.631,
+    "gb_pr_auc": 0.182,
+    "flag_top20_precision_pct": 19.5,
+    "flag_top20_recall_pct": 32.8,
+    "top10pct_orders_capture_failures_pct": 18.0,
+    "top20pct_orders_capture_failures_pct": 32.7,
+    "lift_top20": 1.64,
+    "failed_value_in_flagged_cr": 10.3,
+    "failed_value_total_test_cr": 39.2
+  },
+  "feature_importance": {
+    "product_category": 0.0858,
+    "payment_method": 0.0227,
+    "total_amount": 0.0077,
+    "discount_pct": 0.0056,
+    "unit_price": 0.001,
+    "city": 0.0005,
+    "quantity": 0.0001,
+    "is_weekend": 0.0,
+    "weekday": -0.0001,
+    "hour": -0.0002,
+    "month": -0.001
+  },
+  "whatif": {
+    "cod_cancel_rate_pct": 10.4,
+    "prepaid_cancel_rate_pct": 3.42,
+    "cod_cancelled_value_cr": 26.6,
+    "saving_if_cod_matches_prepaid_cr": 17.9,
+    "fashion_returned_value_cr": 18.6,
+    "saving_if_fashion_returns_fall_25pct_cr": 4.7,
+    "tier2_vs_metro_rating_gap": 0.58,
+    "electronics_order_share_pct": 16.0
+  }
+}

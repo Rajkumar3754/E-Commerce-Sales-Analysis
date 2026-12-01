@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>E-Commerce Sales Dashboard</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#111827;--muted:#6b7280;--grid:#e5e7eb;--accent:#2563eb;--warn:#f59e0b;--bad:#dc2626;--ok:#16a34a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--grid:#334155;--accent:#60a5fa;--warn:#fbbf24;--bad:#f87171;--ok:#4ade80}}
+:root[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--grid:#334155;--accent:#60a5fa;--warn:#fbbf24;--bad:#f87171;--ok:#4ade80}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.w{max-width:1200px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0}h2{font-size:15px;margin:0 0 10px}.sub{color:var(--muted);margin:0 0 14px}
+.g{display:grid;gap:12px;margin-bottom:12px}.k{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.c2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.08);min-width:0}
+.kv{font-size:24px;font-weight:700}.kl{color:var(--muted);font-size:12px}.bad{color:var(--bad)}.ok{color:var(--ok)}
+.cv{position:relative;height:250px}
+.tg button{border:1px solid var(--grid);background:none;color:var(--text);padding:4px 12px;border-radius:999px;cursor:pointer;margin-right:6px}
+.tg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid);white-space:nowrap}
+ul{margin:0;padding-left:18px}li{margin-bottom:6px}.note{color:var(--muted);font-size:12px}
+</style></head><body><div class="w">
+<h1>E-Commerce Sales Dashboard</h1>
+<p class="sub">2 million orders · Jan 2023 – Dec 2025 · synthetic dataset, so figures describe a simulated business</p>
+<div class="g k" id="kpis"></div>
+<div class="card" style="margin-bottom:12px"><h2>Monthly trend <span class="tg" style="float:right"><button class="on" data-m="rev">Revenue</button><button data-m="ord">Orders</button></span></h2><div class="cv"><canvas id="c1"></canvas></div><p class="note">Dashed green line: next-quarter forecast (trend + seasonality, 3.2% error on held-out months).</p></div>
+<div class="g c2">
+<div class="card"><h2>Revenue by category (₹ Cr)</h2><div class="cv"><canvas id="c2"></canvas></div></div>
+<div class="card"><h2>Cancel and return rate by category (%)</h2><div class="cv"><canvas id="c3"></canvas></div></div>
+<div class="card"><h2>Cancellation rate by payment method (%)</h2><div class="cv"><canvas id="c4"></canvas></div></div>
+<div class="card"><h2>Revenue by city (₹ Cr)</h2><div class="cv"><canvas id="c5"></canvas></div></div>
+</div>
+<div class="g c2">
+<div class="card"><h2>Customer segments (RFM + KMeans)</h2><div class="cv" style="height:200px"><canvas id="c6"></canvas></div></div>
+<div class="card"><h2>Segment actions</h2><div class="sc"><table id="seg"></table></div></div>
+</div>
+<div class="g c2">
+<div class="card"><h2>Key insights</h2><ul>
+<li>Revenue leakage is <b id="lk"></b> of order value.</li>
+<li>Electronics is 16% of orders but 66% of revenue.</li>
+<li>Cash on Delivery cancels at 10.4%, about 3× the prepaid rate (3.4%).</li>
+<li>Fashion returns run at 14.2%, against about 4% for most categories.</li>
+<li>October and November bring 23% of annual revenue; orders peak at 7–9 PM.</li>
+<li>Tier-2 cities wait 5 days for delivery (metros: 3) and rate 0.58 stars lower.</li></ul></div>
+<div class="card"><h2>Recommendations</h2><ul>
+<li><b>Move COD buyers to prepaid:</b> could save about ₹<span id="w1"></span> Cr.</li>
+<li><b>Cut Fashion returns 25%</b> with size guides and better photos: about ₹<span id="w2"></span> Cr.</li>
+<li><b>Win back “Slipping Regulars”:</b> 35% of revenue, inactive for about 300 days.</li>
+<li><b>Protect Champions:</b> 16% of customers, 52% of revenue.</li>
+<li><b>Speed up tier-2 delivery</b> and stock up for Oct–Nov.</li></ul></div>
+</div>
+<div class="card"><h2>Order-risk model (cancel / return)</h2><p style="margin:0" id="md"></p>
+<p class="note">A modest model: failures depend mostly on category and payment method, so simple rules (COD plus high value, Fashion) capture most of the signal.</p></div>
+<p class="note">Built with Python (NumPy, Pandas, Matplotlib, Scikit-learn). Estimates are 3-year totals on the simulated data.</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const D={"m":[["2023-01",23.62,37500],["2023-02",20.1,31349],["2023-03",21.7,34891],["2023-04",21.82,34755],["2023-05",22.53,36316],["2023-06",22.14,36010],["2023-07",23.73,37889],["2023-08",22.96,37946],["2023-09",23.24,37603],["2023-10",33.67,53219],["2023-11",36.9,59653],["2023-12",28.64,46326],["2024-01",28.87,45141],["2024-02",23.72,38579],["2024-03",26.13,42314],["2024-04",25.65,41143],["2024-05",26.02,42864],["2024-06",26.73,42800],["2024-07",27.31,44373],["2024-08",27.88,44992],["2024-09",27.65,44331],["2024-10",37.74,61690],["2024-11",42.34,70103],["2024-12",33.61,54067],["2025-01",31.82,52547],["2025-02",27.55,43790],["2025-03",30.13,48748],["2025-04",29.59,47563],["2025-05",30.46,49620],["2025-06",30.42,49076],["2025-07",31.26,50985],["2025-08",31.93,51917],["2025-09",31.3,50474],["2025-10",44.67,71500],["2025-11",49.37,80324],["2025-12",38.18,61778]],"fc":[["2026-01",36.9],["2026-02",32.6],["2026-03",34.8]],"cat":[["Electronics",700.7,66.0,5.75,8.19],["Home & Kitchen",117.1,11.0,4.42,4.14],["Fashion",104.2,9.8,4.38,14.19],["Sports",63.9,6.0,4.43,4.18],["Beauty",26.3,2.5,4.37,4.28],["Toys",23.8,2.2,4.36,4.26],["Grocery",16.6,1.6,4.34,4.15],["Books",8.6,0.8,4.41,4.21]],"city":[["Mumbai",156.6],["Bengaluru",147.0],["Delhi",147.0],["Chennai",114.9],["Hyderabad",109.0],["Pune",84.5],["Kolkata",73.2],["Ahmedabad",52.5],["Coimbatore",51.7],["Jaipur",42.0],["Lucknow",41.6],["Kochi",30.8]],"pay":[["Cash on Delivery",16.93,10.4],["Credit Card",19.91,3.38],["Debit Card",13.91,3.38],["Net Banking",5.96,3.56],["UPI",37.82,3.43],["Wallet",4.98,3.42]],"seg":[["Champions",16.38,51.8,12.52,54.39],["Slipping Regulars",34.55,34.95,3.69,304.15],["Recent Buyers",22.4,10.87,3.6,45.49],["Lapsed Low-Value",26.67,2.37,1.62,456.32]],"k":{"orders":2000000,"customers":383756,"gross_order_value_cr":1277.2,"realised_revenue_cr":1061.4,"avg_order_value":6386.0,"cancel_rate_pct":4.6,"return_rate_pct":7.04,"revenue_lost_cancel_cr":82.0,"revenue_lost_return_cr":100.9,"revenue_leakage_pct":14.33,"avg_rating":4.08,"avg_delivery_days":3.74},"model":{"logreg_auc":0.63,"gb_auc":0.631,"gb_pr_auc":0.182,"flag_top20_precision_pct":19.5,"flag_top20_recall_pct":32.7,"top10pct_orders_capture_failures_pct":18.0,"top20pct_orders_capture_failures_pct":32.6,"lift_top20":1.63,"failed_value_in_flagged_cr":10.1,"failed_value_total_test_cr":39.2},"w":{"cod_cancel_rate_pct":10.4,"prepaid_cancel_rate_pct":3.42,"cod_cancelled_value_cr":26.6,"saving_if_cod_matches_prepaid_cr":17.9,"fashion_returned_value_cr":18.6,"saving_if_fashion_returns_fall_25pct_cr":4.7,"tier2_vs_metro_rating_gap":0.58,"electronics_order_share_pct":16.0}};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const f1=n=>n.toLocaleString("en-IN",{maximumFractionDigits:1});
+let charts=[],mode="rev";
+const K=D.k,M=D.model,W=D.w;
+document.getElementById("kpis").innerHTML=[
+["Orders",(K.orders/1e6).toFixed(1)+" M",""],["Realised revenue","₹"+f1(K.realised_revenue_cr)+" Cr",""],
+["Avg order value","₹"+f1(K.avg_order_value),""],["Cancel rate",K.cancel_rate_pct+"%",""],["Return rate",K.return_rate_pct+"%",""],
+["Revenue leakage","₹"+f1(K.revenue_lost_cancel_cr+K.revenue_lost_return_cr)+" Cr","bad"]
+].map(a=>`<div class="card"><div class="kl">${a[0]}</div><div class="kv ${a[2]}">${a[1]}</div></div>`).join("");
+document.getElementById("lk").textContent=K.revenue_leakage_pct+"%";
+document.getElementById("w1").textContent=W.saving_if_cod_matches_prepaid_cr;
+document.getElementById("w2").textContent=W.saving_if_fashion_returns_fall_25pct_cr;
+document.getElementById("md").innerHTML=`ROC-AUC <b>${M.gb_auc}</b> (baseline ${M.logreg_auc}) · reviewing the riskiest 20% of orders catches <b>${M.top20pct_orders_capture_failures_pct}%</b> of failures (${M.lift_top20}× lift).`;
+const act={"Champions":"VIP perks, protect","Slipping Regulars":"Win-back offers","Recent Buyers":"Nurture 2nd/3rd order","Lapsed Low-Value":"Low-cost email only"};
+document.getElementById("seg").innerHTML="<tr><th>Segment</th><th>% cust.</th><th>% rev.</th><th>Orders</th><th>Days idle</th><th>Action</th></tr>"+
+D.seg.map(s=>`<tr><td><b>${s[0]}</b></td><td>${s[1].toFixed(1)}</td><td>${s[2].toFixed(1)}</td><td>${s[3].toFixed(1)}</td><td>${Math.round(s[4])}</td><td>${act[s[0]]}</td></tr>`).join("");
+function mk(id,cfg){charts.push(new Chart(document.getElementById(id),cfg))}
+function draw(){
+ charts.forEach(c=>c.destroy());charts=[];
+ Chart.defaults.color=css("--muted");Chart.defaults.borderColor=css("--grid");
+ const A=css("--accent"),W_=css("--warn"),B=css("--bad"),O=css("--ok"),base={responsive:true,maintainAspectRatio:false};
+ const labs=D.m.map(r=>r[0]).concat(mode==="rev"?D.fc.map(r=>r[0]):[]);
+ const act_=D.m.map(r=>mode==="rev"?r[1]:r[2]/1000);
+ const fc=mode==="rev"?labs.map((l,i)=>i<D.m.length-1?null:(i===D.m.length-1?act_[i]:D.fc[i-D.m.length][1])):[];
+ const ds=[{label:mode==="rev"?"Revenue (₹ Cr)":"Orders (thousands)",data:act_,borderColor:A,backgroundColor:A+"22",fill:true,tension:.3,pointRadius:2}];
+ if(mode==="rev")ds.push({label:"Forecast",data:fc,borderColor:O,borderDash:[6,4],pointRadius:3,tension:.3});
+ mk("c1",{type:"line",data:{labels:labs,datasets:ds},options:{...base,scales:{x:{ticks:{maxTicksLimit:10}}}}});
+ mk("c2",{type:"bar",data:{labels:D.cat.map(r=>r[0]),datasets:[{data:D.cat.map(r=>r[1]),backgroundColor:A}]},options:{...base,indexAxis:"y",plugins:{legend:{display:false}}}});
+ mk("c3",{type:"bar",data:{labels:D.cat.map(r=>r[0]),datasets:[{label:"Cancel %",data:D.cat.map(r=>r[3]),backgroundColor:W_},{label:"Return %",data:D.cat.map(r=>r[4]),backgroundColor:B}]},options:base});
+ const p=[...D.pay].sort((a,b)=>b[2]-a[2]);
+ mk("c4",{type:"bar",data:{labels:p.map(r=>r[0]),datasets:[{data:p.map(r=>r[2]),backgroundColor:p.map(r=>r[0]==="Cash on Delivery"?B:A)}]},options:{...base,plugins:{legend:{display:false}}}});
+ mk("c5",{type:"bar",data:{labels:D.city.map(r=>r[0]),datasets:[{data:D.city.map(r=>r[1]),backgroundColor:O}]},options:{...base,plugins:{legend:{display:false}}}});
+ mk("c6",{type:"bar",data:{labels:D.seg.map(r=>r[0]),datasets:[{label:"% of customers",data:D.seg.map(r=>r[1]),backgroundColor:css("--muted")},{label:"% of revenue",data:D.seg.map(r=>r[2]),backgroundColor:A}]},options:base});
+}
+document.querySelectorAll(".tg button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll(".tg button").forEach(x=>x.classList.toggle("on",x===b));draw()});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+draw();
+</script></body></html>
